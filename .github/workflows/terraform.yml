@@ -1,5 +1,8 @@
 name: terraform deployment
 
+env:
+  TF_VAR_cluster_admin_arns: '["arn:aws:iam::910965283770:role/github-actions-terraform"]'
+
 on:
   push:
     branches: [main]
