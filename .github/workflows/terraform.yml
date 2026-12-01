@@ -65,10 +65,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: tfsec
-        uses: aquasecurity/tfsec-action@v1.0.3
+      - name: Trivy IaC Security Scan
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          soft_fail: true
+          scan-type: 'config'
+          scan-ref: '.'
+          severity: 'HIGH,CRITICAL'
+          format: 'table'
+          exit-code: '0'
 
   sonar-scan:
     name: security scan (sonar-scan) Phase(2)
